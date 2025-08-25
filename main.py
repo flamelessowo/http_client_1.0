@@ -155,7 +155,7 @@ if __name__ == "__main__":
     if args.method == RequestMethod.POST and args.body:
         request_headers["Content-Length"] = len(args.body.encode("utf-8"))
 
-    sock.sendall(
+    sock.send(
         build_http_request(
             method=args.method,
             target=target,
